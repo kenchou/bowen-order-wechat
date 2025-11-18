@@ -1,0 +1,60 @@
+<!-- pages/order/list/list.wxml -->
+<view class="container">
+  <view class="tabs">
+    <view 
+      wx:for="{{ tabs }}" 
+      wx:key="index" 
+      class="tab {{ activeTab === index ? 'active' : '' }}" 
+      bindtap="switchTab" 
+      data-index="{{ index }}">
+      {{ item }}
+    </view>
+  </view>
+  
+  <view class="order-list">
+    <view 
+      wx:for="{{ orderList }}" 
+      wx:key="item.orderId" 
+      class="order-item" 
+      bindtap="goToOrderDetail" 
+      data-id="{{ item.orderId }}">
+      <view class="order-header">
+        <text class="order-no">订单号: {{ item.orderNo }}</text>
+        <text class="order-status {{ getStatusClass(item.orderStatus) }}">{{ item.orderStatus }}</text>
+      </view>
+      
+      <view class="order-product">
+        <image class="product-image" src="{{ item.productImage }}" mode="aspectFill"></image>
+        <view class="product-info">
+          <text class="product-name">{{ item.productName }}</text>
+          <view class="product-price">¥{{ item.orderAmount }}</view>
+        </view>
+      </view>
+      
+      <view class="order-footer">
+        <text class="order-time">{{ item.createTime }}</text>
+        <view class="order-actions">
+          <button 
+            wx:if="{{ item.orderStatus === '待支付订金' }}" 
+            class="btn-action btn-primary" 
+            bindtap="handlePayDeposit" 
+            data-id="{{ item.orderId }}">支付订金</button>
+          <button 
+            wx:if="{{ item.orderStatus === '待付尾款' }}" 
+            class="btn-action btn-primary" 
+            bindtap="handlePayBalance" 
+            data-id="{{ item.orderId }}">支付尾款</button>
+          <button 
+            wx:if="{{ item.orderStatus === '已发货' }}" 
+            class="btn-action btn-secondary" 
+            bindtap="checkLogistics" 
+            data-id="{{ item.orderId }}">查看物流</button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:if="{{ orderList.length === 0 }}" class="empty-tips">
+    <text>暂无订单</text>
+  </view>
+</view>

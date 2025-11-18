@@ -1,0 +1,116 @@
+/* pages/product/detail/detail.wxss */
+.container {
+  padding-bottom: 120rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.product-header {
+  width: 100%;
+}
+
+.product-banner {
+  width: 100%;
+  display: block;
+}
+
+.product-info {
+  background: #fff;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.product-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.product-price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.current-price {
+  font-size: 44rpx;
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.deposit-info {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.product-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.product-details {
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.detail-section {
+  padding: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-image {
+  margin-bottom: 20rpx;
+}
+
+.detail-image image {
+  width: 100%;
+  display: block;
+}
+
+.product-stock {
+  background: #fff;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.fixed-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  border-top: 1rpx solid #eee;
+}
+
+.btn-order {
+  flex: 1;
+  background: #007aff;
+  color: #fff;
+  border-radius: 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+}

@@ -1,0 +1,132 @@
+/* style/variables.wxss - 全局变量定义 */
+/* 颜色定义 */
+:root {
+  --primary-color: #007aff;
+  --primary-light: #e6f2ff;
+  --secondary-color: #ff9500;
+  --success-color: #57c52e;
+  --warning-color: #ff9500;
+  --error-color: #ff4444;
+  --text-color: #333333;
+  --text-color-secondary: #666666;
+  --text-color-tertiary: #999999;
+  --border-color: #e0e0e0;
+  --background-color: #f5f5f5;
+  --white: #ffffff;
+}
+
+/* 字体定义 */
+.text-lg {
+  font-size: 36rpx;
+}
+
+.text-md {
+  font-size: 28rpx;
+}
+
+.text-sm {
+  font-size: 24rpx;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+/* 间距定义 */
+.margin-xs {
+  margin: 10rpx;
+}
+
+.margin-sm {
+  margin: 20rpx;
+}
+
+.margin-md {
+  margin: 30rpx;
+}
+
+.margin-lg {
+  margin: 40rpx;
+}
+
+.padding-xs {
+  padding: 10rpx;
+}
+
+.padding-sm {
+  padding: 20rpx;
+}
+
+.padding-md {
+  padding: 30rpx;
+}
+
+.padding-lg {
+  padding: 40rpx;
+}
+
+/* 边框定义 */
+.border {
+  border: 1rpx solid var(--border-color);
+}
+
+.border-top {
+  border-top: 1rpx solid var(--border-color);
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.border-radius {
+  border-radius: 10rpx;
+}
+
+/* 布局定义 */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.align-center {
+  align-items: center;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 10rpx;
+  padding: 20rpx 30rpx;
+  font-size: 32rpx;
+  text-align: center;
+}
+
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: var(--text-color);
+  border: 1rpx solid var(--border-color);
+  border-radius: 10rpx;
+  padding: 20rpx 30rpx;
+  font-size: 32rpx;
+  text-align: center;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--white);
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+  margin: 20rpx;
+  padding: 20rpx;
+}

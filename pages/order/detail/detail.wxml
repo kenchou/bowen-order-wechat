@@ -1,0 +1,94 @@
+<!-- pages/order/detail/detail.wxml -->
+<view class="container">
+  <view class="order-status-section">
+    <view class="status-info">
+      <text class="status-text">{{ orderDetail.orderStatus }}</text>
+      <text class="status-desc">{{ statusDescription }}</text>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">产品信息</text>
+    <view class="product-item">
+      <image class="product-image" src="{{ orderDetail.orderItems[0].thumbnailUrl }}" mode="aspectFill"></image>
+      <view class="product-details">
+        <text class="product-name">{{ orderDetail.orderItems[0].productName }}</text>
+        <view class="product-price">
+          <text class="price">¥{{ orderDetail.orderItems[0].unitPrice }}</text>
+          <text class="quantity">x{{ orderDetail.orderItems[0].quantity }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">收货信息</text>
+    <view class="delivery-info">
+      <text class="receiver">{{ orderDetail.receiverInfo.name }}</text>
+      <text class="phone">{{ orderDetail.receiverInfo.phone }}</text>
+      <text class="address">{{ orderDetail.receiverInfo.address }}</text>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">订单金额</text>
+    <view class="price-item">
+      <text>商品金额</text>
+      <text>¥{{ orderDetail.orderAmount }}</text>
+    </view>
+    <view class="price-item">
+      <text>订金</text>
+      <text>¥{{ orderDetail.depositAmount }}</text>
+    </view>
+    <view class="price-item">
+      <text>尾款</text>
+      <text>¥{{ orderDetail.balanceAmount }}</text>
+    </view>
+    <view class="price-separator"></view>
+    <view class="price-total">
+      <text>订单总额</text>
+      <text class="total-price">¥{{ orderDetail.orderAmount }}</text>
+    </view>
+  </view>
+  
+  <view wx:if="{{ orderDetail.logisticsInfo && orderDetail.logisticsInfo.logisticsNo }}" class="section">
+    <text class="section-title">物流信息</text>
+    <view class="logistics-info">
+      <text class="logistics-company">{{ orderDetail.logisticsInfo.provider }} {{ orderDetail.logisticsInfo.logisticsNo }}</text>
+      <view wx:for="{{ orderDetail.logisticsInfo.details }}" wx:key="index" class="logistics-step" style="{{ index === 0 ? 'color: #007aff;' : 'color: #999;' }}">
+        <text class="logistics-time">{{ item.time }}</text>
+        <text class="logistics-status">{{ item.status }}</text>
+        <text class="logistics-location" wx:if="{{ item.location }}">{{ item.location }}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">支付信息</text>
+    <view class="payment-info">
+      <view class="payment-item">
+        <text>订金支付</text>
+        <text class="payment-status" style="{{ orderDetail.paymentInfo.depositPaid ? 'color: #007aff;' : 'color: #999;' }}">{{ orderDetail.paymentInfo.depositPaid ? '已支付' : '待支付' }}</text>
+      </view>
+      <view class="payment-item">
+        <text>尾款支付</text>
+        <text class="payment-status" style="{{ orderDetail.paymentInfo.balancePaid ? 'color: #007aff;' : 'color: #999;' }}">{{ orderDetail.paymentInfo.balancePaid ? '已支付' : orderDetail.orderStatus === '待付尾款' ? '待支付' : '未开始' }}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:if="{{ orderDetail.remark }}" class="section">
+    <text class="section-title">备注</text>
+    <text class="remark">{{ orderDetail.remark }}</text>
+  </view>
+</view>
+
+<view class="fixed-bottom" wx:if="{{ actionButtons && actionButtons.length > 0 }}">
+  <button wx:for="{{ actionButtons }}" wx:key="text" class="btn-action {{ item.type }}" bindtap="onActionButtonTap" data-action="{{ item.action }}">{{ item.text }}</button>
+</view>
+
+<!-- 支付按钮，根据订单状态显示 -->
+<view class="fixed-bottom" wx:elif="{{ showPayButton }}">
+  <button class="btn-action primary" bindtap="handlePayDeposit" wx:if="{{ orderDetail.orderStatus === '待支付订金' }}">支付订金 ¥{{ orderDetail.depositAmount }}</button>
+  <button class="btn-action primary" bindtap="handlePayBalance" wx:elif="{{ orderDetail.orderStatus === '待付尾款' || orderDetail.orderStatus === '已到货' }}">支付尾款 ¥{{ orderDetail.balanceAmount }}</button>
+</view>

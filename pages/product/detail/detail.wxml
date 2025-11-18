@@ -1,0 +1,32 @@
+<!-- pages/product/detail/detail.wxml -->
+<view class="container">
+  <view class="product-header">
+    <image class="product-banner" src="{{ product.detailImages[0] }}" mode="widthFix"></image>
+  </view>
+  
+  <view class="product-info">
+    <text class="product-name">{{ product.productName }}</text>
+    <view class="product-price-section">
+      <text class="current-price">¥{{ product.price }}</text>
+      <text class="deposit-info">订金: ¥{{ depositAmount }} ({{ depositRate*100 }}%)</text>
+    </view>
+    <view class="product-desc">{{ product.productDesc }}</view>
+  </view>
+  
+  <view class="product-details">
+    <view class="detail-section">
+      <text class="section-title">产品详情</text>
+      <view class="detail-content">
+        <view wx:for="{{ product.detailImages }}" wx:key="index" class="detail-image">
+          <image src="{{ item }}" mode="widthFix" bindload="onImageLoad"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="product-stock">库存: {{ product.stockQuantity }}</view>
+</view>
+
+<view class="fixed-bottom">
+  <button class="btn-order" bindtap="createOrder">立即下单</button>
+</view>

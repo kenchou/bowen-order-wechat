@@ -1,0 +1,108 @@
+<!-- pages/order/track/track.wxml -->
+<view class="container">
+  <view class="search-section">
+    <input class="search-input" placeholder="输入订单号查询" value="{{ orderNo }}" bindinput="onOrderNoInput" />
+    <button class="search-btn" bindtap="searchOrder">查询</button>
+  </view>
+  
+  <view wx:if="{{ orderDetail.orderNo }}" class="order-info">
+    <view class="order-header">
+      <text class="order-no">订单号: {{ orderDetail.orderNo }}</text>
+      <text class="order-status {{ getStatusClass(orderDetail.orderStatus) }}">{{ orderDetail.orderStatus }}</text>
+    </view>
+    
+    <view class="progress-section">
+      <view class="progress-timeline">
+        <view class="timeline-item {{ isStepCompleted('待支付订金') }}">
+          <view class="timeline-dot"></view>
+          <text class="timeline-text">创建订单</text>
+        </view>
+        <view class="timeline-line"></view>
+        <view class="timeline-item {{ isStepCompleted('已支付订金') }}">
+          <view class="timeline-dot"></view>
+          <text class="timeline-text">支付订金</text>
+        </view>
+        <view class="timeline-line"></view>
+        <view class="timeline-item {{ isStepCompleted('生产中') }}">
+          <view class="timeline-dot"></view>
+          <text class="timeline-text">生产中</text>
+        </view>
+        <view class="timeline-line"></view>
+        <view class="timeline-item {{ isStepCompleted('已发货') }}">
+          <view class="timeline-dot"></view>
+          <text class="timeline-text">已发货</text>
+        </view>
+        <view class="timeline-line"></view>
+        <view class="timeline-item {{ isStepCompleted('已到货') }}">
+          <view class="timeline-dot"></view>
+          <text class="timeline-text">已到货</text>
+        </view>
+        <view class="timeline-line"></view>
+        <view class="timeline-item {{ isStepCompleted('待付尾款') }}">
+          <view class="timeline-dot"></view>
+          <text class="timeline-text">待付尾款</text>
+        </view>
+        <view class="timeline-line"></view>
+        <view class="timeline-item {{ isStepCompleted('已完成') }}">
+          <view class="timeline-dot"></view>
+          <text class="timeline-text">已完成</text>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{ orderDetail.logisticsInfo && orderDetail.logisticsInfo.logisticsNo }}" class="logistics-section">
+      <view class="section-header">
+        <text class="section-title">物流信息</text>
+        <text class="logistics-status">{{ orderDetail.logisticsInfo.currentStatus }}</text>
+      </view>
+      <view class="logistics-trace">
+        <view wx:for="{{ orderDetail.logisticsInfo.details }}" wx:key="index" class="logistics-item">
+          <view class="logistics-time">{{ item.time }}</view>
+          <view class="logistics-detail">
+            <text class="logistics-status-text">{{ item.status }}</text>
+            <text class="logistics-location">{{ item.location }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="order-summary">
+      <view class="summary-item">
+        <text class="label">商品名称:</text>
+        <text class="value">{{ orderDetail.productName }}</text>
+      </view>
+      <view class="summary-item">
+        <text class="label">订单金额:</text>
+        <text class="value">¥{{ orderDetail.orderAmount }}</text>
+      </view>
+      <view class="summary-item">
+        <text class="label">收货人:</text>
+        <text class="value">{{ orderDetail.receiverName }}</text>
+      </view>
+      <view class="summary-item">
+        <text class="label">联系电话:</text>
+        <text class="value">{{ orderDetail.receiverPhone }}</text>
+      </view>
+      <view class="summary-item">
+        <text class="label">收货地址:</text>
+        <text class="value">{{ orderDetail.deliveryAddress.province }} {{ orderDetail.deliveryAddress.city }} {{ orderDetail.deliveryAddress.district }} {{ orderDetail.deliveryAddress.address }}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:if="{{ !orderDetail.orderNo && searchHistory.length > 0 }}" class="history-section">
+    <view class="section-header">
+      <text class="section-title">历史查询</text>
+    </view>
+    <view class="history-list">
+      <view wx:for="{{ searchHistory }}" wx:key="index" class="history-item" bindtap="useHistory" data-orderNo="{{ item }}">
+        <text class="history-order-no">{{ item }}</text>
+        <text class="history-arrow">></text>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:if="{{ !orderDetail.orderNo && searchHistory.length === 0 }}" class="empty-tips">
+    <text>输入订单号查询订单状态</text>
+  </view>
+</view>

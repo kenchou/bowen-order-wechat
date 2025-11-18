@@ -1,0 +1,13 @@
+<!-- pages/auth/login/login.wxml -->
+<view class="container">
+  <view class="logo-section">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <text class="app-name">订单管理系统</text>
+  </view>
+  
+  <view class="login-section">
+    <button class="login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">微信授权登录</button>
+  </view>
+  
+  <view class="tips">登录后即可享受购物体验</view>
+</view>

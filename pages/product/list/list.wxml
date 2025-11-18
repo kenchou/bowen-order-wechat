@@ -1,0 +1,33 @@
+<!-- pages/product/list/list.wxml -->
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索产品..." value="{{ searchKeyword }}" bindinput="onSearchInput" />
+  </view>
+  
+  <view class="filter-section">
+    <view class="filter-item active">全部</view>
+    <view class="filter-item">价格</view>
+    <view class="filter-item">销量</view>
+  </view>
+  
+  <view class="product-list">
+    <view wx:for="{{ productList }}" wx:key="productId" class="product-item" bindtap="goToProductDetail" data-id="{{ item.productId }}">
+      <image class="product-image" src="{{ item.thumbnailUrl }}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="product-name">{{ item.productName }}</text>
+        <view class="product-price">
+          <text class="price">¥{{ item.price }}</text>
+          <text class="deposit">订金: ¥{{ item.depositAmount }}</text>
+        </view>
+        <view class="product-meta">
+          <text class="sales">已售 {{ item.salesCount || 0 }}</text>
+          <text class="stock">库存 {{ item.stockQuantity }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:if="{{ productList.length === 0 }}" class="empty-tips">
+    <text>暂无产品</text>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">产品列表</text>
+  </view>
+  
+  <view class="product-list">
+    <view wx:for="{{ productList }}" wx:key="id" class="product-item" bindtap="goToProductDetail" data-id="{{ item.productId }}">
+      <image class="product-image" src="{{ item.thumbnailUrl }}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="product-name">{{ item.productName }}</text>
+        <view class="product-price">
+          <text class="price">¥{{ item.price }}</text>
+          <text class="deposit">订金: ¥{{ item.depositAmount }}</text>
+        </view>
+        <view class="product-stock">库存: {{ item.stockQuantity }}</view>
+      </view>
+    </view>
+  </view>
+</view>

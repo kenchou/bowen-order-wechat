@@ -1,10 +1,11 @@
-import { cloudbaseTemplateConfig } from '../../config/index';
+// 由于在订单管理系统中不需要云模板向导，我们简化这个组件
+// 原有的 cloudbaseTemplateConfig 引用已移除以避免 process 错误
 
 Component({
   properties: {
     show: {
       type: Boolean,
-      value: cloudbaseTemplateConfig.useMock,
+      value: false, // 默认不显示云模板向导
     },
     title: {
       type: String,

@@ -1,0 +1,48 @@
+<!-- pages/profile/profile.wxml -->
+<view class="container">
+  <view class="user-header">
+    <image class="avatar" src="{{ userInfo.avatarUrl }}" mode="aspectFit"></image>
+    <view class="user-info">
+      <text class="nickname">{{ userInfo.nickname || '未登录' }}</text>
+      <text class="user-type" wx:if="{{ userInfo.userType }}">{{ getUserTypeText(userInfo.userType) }}</text>
+    </view>
+    <text class="arrow" bindtap="goToUserInfo">></text>
+  </view>
+  
+  <view class="order-quick-nav">
+    <view class="nav-item" bindtap="goToOrderList" data-status="0">
+      <text class="nav-count">{{ orderStats.all }}</text>
+      <text class="nav-label">全部</text>
+    </view>
+    <view class="nav-item" bindtap="goToOrderList" data-status="1">
+      <text class="nav-count">{{ orderStats.pendingDeposit }}</text>
+      <text class="nav-label">待支付</text>
+    </view>
+    <view class="nav-item" bindtap="goToOrderList" data-status="2">
+      <text class="nav-count">{{ orderStats.pendingBalance }}</text>
+      <text class="nav-label">待付款</text>
+    </view>
+    <view class="nav-item" bindtap="goToOrderList" data-status="3">
+      <text class="nav-count">{{ orderStats.shipped }}</text>
+      <text class="nav-label">待收货</text>
+    </view>
+  </view>
+  
+  <view class="service-list">
+    <view class="service-item" bindtap="goToPage" data-page="address">
+      <text class="service-name">收货地址管理</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="service-item" bindtap="goToPage" data-page="settings">
+      <text class="service-name">设置</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="service-item" bindtap="goToPage" data-page="about">
+      <text class="service-name">关于我们</text>
+      <text class="arrow">></text>
+    </view>
+  </view>
+  
+  <button wx:if="{{ !isLogin }}" class="logout-btn" bindtap="handleLogin">登录</button>
+  <button wx:if="{{ isLogin }}" class="logout-btn logout" bindtap="handleLogout">退出登录</button>
+</view>

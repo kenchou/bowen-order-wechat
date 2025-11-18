@@ -1,5 +1,14 @@
 {
   "pages": [
+    "pages/index/index",
+    "pages/product/list/list",
+    "pages/product/detail/detail",
+    "pages/order/create/create",
+    "pages/order/detail/detail",
+    "pages/order/list/list",
+    "pages/order/list-factory/list-factory",
+    "pages/profile/profile",
+    "pages/auth/login/login",
     "pages/home/home",
     "pages/usercenter/index",
     "pages/usercenter/person-info/index",
@@ -58,9 +67,7 @@
   },
   "requiredPrivateInfos": ["chooseAddress"],
   "lazyCodeLoading": "requiredComponents",
-  "usingComponents": {
-    "cloud-template-guide": "/components/cloud-template-guide/index"
-  },
+  "usingComponents": {},
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#fff",

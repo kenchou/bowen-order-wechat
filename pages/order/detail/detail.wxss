@@ -1,0 +1,242 @@
+/* pages/order/detail/detail.wxss */
+.container {
+  padding: 20rpx;
+  padding-bottom: 120rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.order-status-section {
+  background: linear-gradient(to right, #007aff, #00c6ff);
+  color: #fff;
+  padding: 40rpx 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.status-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.status-desc {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.section {
+  background: #fff;
+  margin-bottom: 20rpx;
+  border-radius: 10rpx;
+  padding: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+}
+
+.product-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 10rpx;
+  margin-right: 20rpx;
+}
+
+.product-details {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.product-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 32rpx;
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.quantity {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.delivery-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.receiver {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.phone {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.address {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.price-item:last-child {
+  border-bottom: none;
+}
+
+.price-separator {
+  height: 1rpx;
+  background: #eee;
+  margin: 10rpx 0;
+}
+
+.price-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 0;
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.total-price {
+  color: #ff4444;
+}
+
+.logistics-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.logistics-company {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.logistics-step {
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  font-size: 24rpx;
+}
+
+.logistics-step:last-child {
+  border-bottom: none;
+}
+
+.logistics-time {
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.logistics-status {
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.payment-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.payment-item:last-child {
+  border-bottom: none;
+}
+
+.payment-status {
+  font-weight: bold;
+}
+
+.remark {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.fixed-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  border-top: 1rpx solid #eee;
+}
+
+.btn-action {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+  color: #fff;
+  border-radius: 10rpx;
+  margin: 0 10rpx;
+}
+
+.btn-action.primary {
+  background: #007aff;
+}
+
+.btn-action.secondary {
+  background: #666;
+}
+
+.btn-action.tertiary {
+  background: #ff9500;
+}

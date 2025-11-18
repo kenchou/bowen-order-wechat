@@ -1,0 +1,56 @@
+{
+  "collection": "Users",
+  "read": "auth != null",
+  "write": "auth != null && (auth.uid == data.openid || data.permissions.has('manage:users'))"
+}
+
+{
+  "collection": "Products",
+  "read": "auth != null",
+  "write": "auth != null && auth.uid != null && data.permissions.has('manage:products')"
+}
+
+{
+  "collection": "Orders",
+  "read": "auth != null && (auth.uid == data.userId || data.salespersonId == auth.uid || data.factoryId == auth.uid)",
+  "write": "auth != null && (auth.uid == data.userId || data.permissions.has('update:order-status'))"
+}
+
+{
+  "collection": "OrderDetails",
+  "read": "auth != null && (auth.uid == data.userId || auth.uid == data.salespersonId || auth.uid == data.factoryId)",
+  "write": "auth != null && data.permissions.has('manage:order-details')"
+}
+
+{
+  "collection": "LogisticsInfo",
+  "read": "auth != null && (auth.uid == data.userId || auth.uid == data.salespersonId || auth.uid == data.factoryId)",
+  "write": "auth != null && (auth.uid == data.factoryId || data.permissions.has('manage:logistics'))"
+}
+
+{
+  "collection": "PaymentRecords",
+  "read": "auth != null && (auth.uid == data.userId || data.permissions.has('view:payment-info'))",
+  "write": "auth != null && data.permissions.has('manage:payment')",
+  "delete": "auth != null && data.permissions.has('manage:payment')"
+}
+
+{
+  "collection": "OperationLogs",
+  "read": "auth != null && data.permissions.has('view:operation-logs')",
+  "write": "auth != null",
+  "delete": "auth != null && data.permissions.has('manage:operation-logs')"
+}
+
+{
+  "collection": "Notifications",
+  "read": "auth != null && (auth.uid == data.targetUserId || data.permissions.has('view:notifications'))",
+  "write": "auth != null && (auth.uid == data.targetUserId || data.permissions.has('send:notifications'))"
+}
+
+{
+  "collection": "BackupLogs",
+  "read": "auth != null && data.permissions.has('view:backup-logs')",
+  "write": "auth != null && data.permissions.has('manage:backup')",
+  "delete": "auth != null && data.permissions.has('manage:backup')"
+}
